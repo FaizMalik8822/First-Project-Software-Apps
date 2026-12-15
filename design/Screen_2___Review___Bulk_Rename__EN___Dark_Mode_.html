@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SubBatch — Review &amp; Bulk Rename</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "text-muted": "#94A3B8",
+          "on-primary-fixed-variant": "#004395",
+          "on-primary": "#002e6a",
+          "on-tertiary-container": "#003111",
+          "tertiary-container": "#00a74b",
+          "secondary": "#7bd0ff",
+          "surface-dim": "#0b1326",
+          "surface-container-high": "#222a3d",
+          "border-subtle": "#334155",
+          "on-error": "#690005",
+          "surface-container": "#171f33",
+          "surface": "#0b1326",
+          "on-secondary-fixed": "#001e2c",
+          "secondary-fixed-dim": "#7bd0ff",
+          "primary-fixed": "#d8e2ff",
+          "primary": "#adc6ff",
+          "on-secondary": "#00354a",
+          "inverse-primary": "#005ac2",
+          "surface-tint": "#adc6ff",
+          "secondary-container": "#00a6e0",
+          "on-tertiary-fixed-variant": "#005321",
+          "tertiary-fixed-dim": "#4ae176",
+          "on-surface-variant": "#c2c6d6",
+          "outline": "#8c909f",
+          "surface-bright": "#31394d",
+          "background": "#0b1326",
+          "surface-container-lowest": "#060e20",
+          "surface-variant": "#2d3449",
+          "on-primary-container": "#00285d",
+          "status-error": "#EF4444",
+          "on-secondary-fixed-variant": "#004c69",
+          "on-primary-fixed": "#001a42",
+          "error": "#ffb4ab",
+          "surface-card": "#1E293B",
+          "on-background": "#dae2fd",
+          "on-error-container": "#ffdad6",
+          "primary-fixed-dim": "#adc6ff",
+          "outline-variant": "#424754",
+          "secondary-fixed": "#c4e7ff",
+          "on-secondary-container": "#00374d",
+          "text-primary": "#F8FAFC",
+          "primary-container": "#4d8eff",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#283044",
+          "on-tertiary-fixed": "#002109",
+          "inverse-surface": "#dae2fd",
+          "primary-hover": "#2563EB",
+          "tertiary-fixed": "#6bff8f",
+          "surface-container-low": "#131b2e",
+          "surface-container-highest": "#2d3449",
+          "on-surface": "#dae2fd",
+          "tertiary": "#4ae176",
+          "on-tertiary": "#003915"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xl": "2rem",
+          "gutter": "1rem",
+          "margin": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "label-sm": ["Inter"],
+          "title-md": ["Inter"],
+          "label-md": ["Inter"],
+          "mono-sm": ["JetBrains Mono"],
+          "body-lg": ["Inter"],
+          "body-sm": ["Inter"],
+          "body-md": ["Inter"],
+          "mono-md": ["JetBrains Mono"],
+          "label-lg": ["Inter"],
+          "headline-lg": ["Inter"],
+          "headline-sm": ["Inter"],
+          "headline-md": ["Inter"]
+        },
+        "fontSize": {
+          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+          "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+          "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+          "mono-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+          "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+          "mono-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+          "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+          "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-40 docked full-width h-16 bg-surface-container-low border-b border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[18px]">subtitles</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-on-surface tracking-tight font-bold">SubBatch</span>
+</div>
+<!-- Center Step Indicator -->
+<nav aria-label="Workflow Steps" class="hidden md:flex items-center gap-3">
+<a class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-tertiary font-label-md text-label-md hover:bg-surface-container transition-all duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>1. Upload</span>
+</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span aria-current="step" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container/20 text-primary font-label-lg text-label-lg">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>2. Review &amp; Rename</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md">
+<span>3. Done</span>
+</span>
+</nav>
+<!-- Mobile Active Step -->
+<div class="flex md:hidden items-center gap-1.5 text-primary font-label-lg text-label-lg">
+<span>2. Review &amp; Rename</span>
+</div>
+<!-- Trailing Primary Action: Language Toggle -->
+<div class="flex items-center">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all duration-150 active:scale-95" id="langToggle" type="button">
+<span class="text-on-surface-variant">BM</span> | <span class="text-primary font-semibold">EN</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 pb-28 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Review &amp; Bulk Rename</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Verify .SRT file statuses and set a uniform naming format before converting to .VTT.</p>
+</div>
+</div>
+<!-- Top Section: 4 Horizontal Summary Cards -->
+<section aria-label="File Batch Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Total Files</p>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-1">15 Files Uploaded</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Ready to Convert</p>
+<p class="font-headline-sm text-headline-sm text-tertiary mt-1">12 Clean</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-tertiary/15 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Auto-Repaired</p>
+<p class="font-headline-sm text-headline-sm text-secondary mt-1">2 Auto-Cleaned</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">auto_fix_high</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Action Required</p>
+<p class="font-headline-sm text-headline-sm text-error mt-1">1 Needs Review</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-error/15 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[20px]">error</span>
+</div>
+</div>
+</section>
+<!-- Panel: Batch Rename -->
+<section aria-labelledby="batch-rename-heading" class="bg-surface-container border border-outline-variant rounded-xl p-6">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+<div class="space-y-4 flex-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">drive_file_rename_outline</span>
+<h2 class="font-title-md text-title-md text-on-surface" id="batch-rename-heading">Batch Rename</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="sm:col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="prefixInput">Filename Prefix</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-mono-md text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors" id="prefixInput" type="text" value="CintaDiSebalikAwan_EP"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="startNumberInput">Starting Number</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 font-mono-md text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors" id="startNumberInput" type="text" value="01"/>
+</div>
+</div>
+</div>
+<!-- Live Preview Box -->
+<div class="lg:w-80 bg-surface-container-high border border-outline-variant rounded-lg p-4 flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">LIVE PREVIEW</span>
+<div class="mt-1.5 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">visibility</span>
+<code class="font-mono-md text-mono-md text-primary font-medium truncate" id="livePreview">CintaDiSebalikAwan_EP01.vtt</code>
+</div>
+</div>
+</div>
+</section>
+<!-- File List Table -->
+<section aria-label="Subtitle File List" class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container">
+<h2 class="font-title-md text-title-md text-on-surface">File List (15)</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">Sorted by upload order</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant">
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant" scope="col">Original Name (.srt)</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant" scope="col">New Name (.vtt)</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant" scope="col">Status</th>
+<th class="px-6 py-3 font-label-md text-label-md text-on-surface-variant text-right" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="fileTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface-variant">ep1_final.srt</td>
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface font-medium new-filename" data-index="0">CintaDiSebalikAwan_EP01.vtt</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-tertiary/15 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Clean
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-label-md text-label-md text-on-surface-variant">—</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface-variant">ep2_final.srt</td>
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface font-medium new-filename" data-index="1">CintaDiSebalikAwan_EP02.vtt</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary/15 text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  3 symbols cleaned
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-label-md text-label-md text-on-surface-variant">—</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-error-container/20 hover:bg-error-container/30 transition-colors">
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface-variant">ep3_final.srt</td>
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface font-medium new-filename" data-index="2">CintaDiSebalikAwan_EP03.vtt</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-error/15 text-error font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  1 Timecode Error
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-error/40 bg-surface-container-high text-error font-label-md text-label-md hover:bg-error/20 transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">build</span>
+<span>Fix</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface-variant">ep4_final.srt</td>
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface font-medium new-filename" data-index="3">CintaDiSebalikAwan_EP04.vtt</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-tertiary/15 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Clean
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-label-md text-label-md text-on-surface-variant">—</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface-variant">ep5_final.srt</td>
+<td class="px-6 py-4 font-mono-md text-mono-md text-on-surface font-medium new-filename" data-index="4">CintaDiSebalikAwan_EP05.vtt</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-tertiary/15 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                  Clean
+                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="font-label-md text-label-md text-on-surface-variant">—</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-3 bg-surface-container-high/50 border-t border-outline-variant flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 5 of 15 files</span>
+<button class="font-label-md text-label-md text-primary hover:underline" type="button">View all 15 files</button>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<footer class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-low border-t border-outline-variant">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+<div class="hidden sm:flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">info</span>
+<span>14 of 15 files ready for automatic conversion.</span>
+</div>
+<div class="flex items-center gap-3 ml-auto">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-all duration-150 active:scale-95" type="button">
+          Back
+        </button>
+<button class="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-primary-container text-white font-label-lg text-label-lg hover:bg-primary-hover transition-all duration-150 active:scale-95 shadow-sm" type="button">
+<span>Convert All to .VTT (15 Files)</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+    const prefixInput = document.getElementById('prefixInput');
+    const startNumberInput = document.getElementById('startNumberInput');
+    const livePreview = document.getElementById('livePreview');
+    const filenameCells = document.querySelectorAll('.new-filename');
+
+    function updateFilenames() {
+      const prefix = prefixInput.value || 'SubBatch_EP';
+      const rawStart = startNumberInput.value.trim();
+      const padLength = Math.max(2, rawStart.length);
+      const startNum = parseInt(rawStart, 10);
+      const baseNum = isNaN(startNum) ? 1 : startNum;
+
+      const firstNumStr = String(baseNum).padStart(padLength, '0');
+      livePreview.textContent = `${prefix}${firstNumStr}.vtt`;
+
+      filenameCells.forEach((cell) => {
+        const idx = parseInt(cell.getAttribute('data-index'), 10);
+        const currentNumStr = String(baseNum + idx).padStart(padLength, '0');
+        cell.textContent = `${prefix}${currentNumStr}.vtt`;
+      });
+    }
+
+    prefixInput.addEventListener('input', updateFilenames);
+    startNumberInput.addEventListener('input', updateFilenames);
+  </script>
+</body></html>

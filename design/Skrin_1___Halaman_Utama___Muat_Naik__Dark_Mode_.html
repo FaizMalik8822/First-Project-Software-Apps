@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SubBatch — Tukar Fail .SRT ke .VTT</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#93000a",
+            "on-primary-container": "#00285d",
+            "primary-hover": "#2563EB",
+            "border-subtle": "#334155",
+            "error": "#ffb4ab",
+            "on-primary": "#002e6a",
+            "primary-fixed": "#d8e2ff",
+            "tertiary": "#4ae176",
+            "on-surface": "#dae2fd",
+            "on-error-container": "#ffdad6",
+            "background": "#0b1326",
+            "primary-fixed-dim": "#adc6ff",
+            "status-error": "#EF4444",
+            "surface-container-lowest": "#060e20",
+            "surface-bright": "#31394d",
+            "on-error": "#690005",
+            "inverse-on-surface": "#283044",
+            "on-primary-fixed": "#001a42",
+            "on-secondary": "#00354a",
+            "outline-variant": "#424754",
+            "surface-dim": "#0b1326",
+            "secondary-container": "#00a6e0",
+            "on-tertiary-fixed": "#002109",
+            "inverse-surface": "#dae2fd",
+            "on-primary-fixed-variant": "#004395",
+            "text-primary": "#F8FAFC",
+            "primary-container": "#4d8eff",
+            "on-secondary-fixed": "#001e2c",
+            "on-secondary-container": "#00374d",
+            "surface": "#0b1326",
+            "secondary": "#7bd0ff",
+            "secondary-fixed-dim": "#7bd0ff",
+            "surface-tint": "#adc6ff",
+            "surface-card": "#1E293B",
+            "text-muted": "#94A3B8",
+            "outline": "#8c909f",
+            "on-background": "#dae2fd",
+            "on-tertiary-fixed-variant": "#005321",
+            "tertiary-container": "#00a74b",
+            "primary": "#adc6ff",
+            "inverse-primary": "#005ac2",
+            "surface-container-highest": "#2d3449",
+            "tertiary-fixed-dim": "#4ae176",
+            "surface-container": "#171f33",
+            "surface-variant": "#2d3449",
+            "surface-container-high": "#222a3d",
+            "on-surface-variant": "#c2c6d6",
+            "on-secondary-fixed-variant": "#004c69",
+            "on-tertiary": "#003915",
+            "secondary-fixed": "#c4e7ff",
+            "tertiary-fixed": "#6bff8f",
+            "on-tertiary-container": "#003111",
+            "surface-container-low": "#131b2e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "mono-sm": ["JetBrains Mono"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "mono-md": ["JetBrains Mono"],
+            "headline-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "mono-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "mono-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-container/30 selection:text-text-primary">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-30 w-full h-16 bg-surface-container-low/95 backdrop-blur-md border-b border-outline-variant/40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">subtitles</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-text-primary tracking-tight">SubBatch</span>
+</a>
+<!-- Center Step Indicator (Desktop) -->
+<nav aria-label="Langkah aliran kerja" class="hidden md:flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-container/15 border border-primary-container/30">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-primary font-label-lg text-label-lg">1. Muat Naik</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+<span class="px-2.5 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-text-primary transition-colors">2. Semak &amp; Namakan</span>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+<span class="px-2.5 py-1.5 rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high hover:text-text-primary transition-colors">3. Selesai</span>
+</nav>
+<!-- Mobile Active Step Indicator -->
+<div class="flex md:hidden items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-primary font-label-lg text-label-lg">1. Muat Naik</span>
+</div>
+<!-- Trailing Language Toggle -->
+<div class="flex items-center">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface border border-outline-variant/40 font-label-md text-label-md hover:bg-surface-container-highest active:scale-95 transition-all duration-150" id="langToggle" type="button">
+          BM | EN
+        </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center justify-center w-full max-w-7xl mx-auto px-6 py-12">
+<div class="w-full max-w-2xl mx-auto flex flex-col items-center text-center">
+<!-- Hero Heading -->
+<h1 class="font-headline-lg text-headline-lg text-text-primary mb-3">
+        Tukar banyak fail .SRT ke .VTT dalam beberapa saat
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mb-8">
+        Direka untuk penyelaras sarikata drama. Muat naik sehingga 50 fail episod serentak untuk pembersihan automatik dan penukaran piawai.
+      </p>
+<!-- Drag & Drop Card -->
+<div class="w-full bg-surface-container rounded-xl border-2 border-dashed border-outline-variant/70 p-12 flex flex-col items-center justify-center transition-all duration-200 shadow-lg shadow-black/25 hover:border-primary-container/70 cursor-pointer" id="dropZone">
+<div class="w-16 h-16 rounded-full bg-primary-container/15 text-primary flex items-center justify-center mb-5 transition-transform duration-200" id="dropIconWrap">
+<span class="material-symbols-outlined text-[32px]">upload_file</span>
+</div>
+<p class="font-title-md text-title-md text-text-primary mb-2" id="dropTitle">
+          Seret &amp; lepas sehingga 50 fail .srt di sini
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6" id="dropSubtitle">
+          Sokongan format <span class="font-mono-sm text-mono-sm text-text-primary bg-surface-container-high border border-outline-variant/40 px-1.5 py-0.5 rounded">.SRT</span> (UTF-8 / ANSI) sehingga 50 fail setiap sesi
+        </p>
+<input accept=".srt" class="hidden" id="fileInput" multiple="" type="file"/>
+<button class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-md shadow-black/20 hover:bg-primary active:scale-95 transition-all duration-150" id="selectFileBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span>Pilih Fail .SRT</span>
+</button>
+<!-- Selected Files Feedback (Hidden by default) -->
+<div class="hidden mt-6 w-full max-w-md bg-surface-container-high rounded-lg px-4 py-3 flex items-center justify-between border border-outline-variant/60" id="fileFeedback">
+<div class="flex items-center gap-2.5 text-left">
+<span class="material-symbols-outlined text-tertiary text-[20px]">check_circle</span>
+<div>
+<p class="font-label-lg text-label-lg text-text-primary" id="fileCountText"></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sedia untuk disemak dan ditukar</p>
+</div>
+</div>
+<span class="font-mono-sm text-mono-sm text-primary font-medium">Sedia</span>
+</div>
+</div>
+<!-- Auto-Convert Toggle Row -->
+<div class="mt-6 w-full flex items-center justify-center">
+<label class="inline-flex items-center gap-3.5 px-5 py-3 rounded-xl bg-surface-container border border-outline-variant/50 shadow-md shadow-black/20 cursor-pointer select-none hover:bg-surface-container-high/60 transition-colors" for="autoConvertToggle">
+<div class="relative inline-flex items-center">
+<input checked="" class="sr-only peer" id="autoConvertToggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-primary-container transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-text-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5 shadow-inner"></div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">Auto-Convert fail tanpa error besar</span>
+</label>
+</div>
+<!-- Subtle Workflow Highlights -->
+<div class="mt-12 w-full grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/50 shadow-md shadow-black/20">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">auto_fix_high</span>
+<h2 class="font-label-lg text-label-lg text-text-primary">Pembersihan Automatik</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Membaiki kod masa bertindih dan aksara BOM secara automatik.</p>
+</div>
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/50 shadow-md shadow-black/20">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<h2 class="font-label-lg text-label-lg text-text-primary">Proses Kelompok</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Urus sehingga 50 fail episod dalam satu aliran kerja yang tenang.</p>
+</div>
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/50 shadow-md shadow-black/20">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+<h2 class="font-label-lg text-label-lg text-text-primary">Piawaian WebVTT</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Output <span class="font-mono-sm text-mono-sm text-text-primary">.VTT</span> bersih yang sedia untuk pemain video moden.</p>
+</div>
+</div>
+</div>
+</main>
+<script>
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const selectFileBtn = document.getElementById('selectFileBtn');
+    const fileFeedback = document.getElementById('fileFeedback');
+    const fileCountText = document.getElementById('fileCountText');
+    const dropIconWrap = document.getElementById('dropIconWrap');
+
+    selectFileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    dropZone.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-primary-container', 'bg-primary-container/10');
+      dropIconWrap.classList.add('scale-110');
+    });
+
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-primary-container', 'bg-primary-container/10');
+      dropIconWrap.classList.remove('scale-110');
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-primary-container', 'bg-primary-container/10');
+      dropIconWrap.classList.remove('scale-110');
+      handleFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+    });
+
+    function handleFiles(files) {
+      if (!files || files.length === 0) return;
+      const srtFiles = Array.from(files).filter(f => f.name.toLowerCase().endsWith('.srt')).slice(0, 50);
+      if (srtFiles.length > 0) {
+        fileCountText.textContent = `${srtFiles.length} fail .SRT dipilih`;
+        fileFeedback.classList.remove('hidden');
+      }
+    }
+  </script>
+</body></html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SubBatch — Done &amp; Download</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "text-muted": "#94A3B8",
+          "on-primary-fixed-variant": "#004395",
+          "on-primary": "#002e6a",
+          "on-tertiary-container": "#003111",
+          "tertiary-container": "#00a74b",
+          "secondary": "#7bd0ff",
+          "surface-dim": "#0b1326",
+          "surface-container-high": "#222a3d",
+          "border-subtle": "#334155",
+          "on-error": "#690005",
+          "surface-container": "#171f33",
+          "surface": "#0b1326",
+          "on-secondary-fixed": "#001e2c",
+          "secondary-fixed-dim": "#7bd0ff",
+          "primary-fixed": "#d8e2ff",
+          "primary": "#adc6ff",
+          "on-secondary": "#00354a",
+          "inverse-primary": "#005ac2",
+          "surface-tint": "#adc6ff",
+          "secondary-container": "#00a6e0",
+          "on-tertiary-fixed-variant": "#005321",
+          "tertiary-fixed-dim": "#4ae176",
+          "on-surface-variant": "#c2c6d6",
+          "outline": "#8c909f",
+          "surface-bright": "#31394d",
+          "background": "#0b1326",
+          "surface-container-lowest": "#060e20",
+          "surface-variant": "#2d3449",
+          "on-primary-container": "#00285d",
+          "status-error": "#EF4444",
+          "on-secondary-fixed-variant": "#004c69",
+          "on-primary-fixed": "#001a42",
+          "error": "#ffb4ab",
+          "surface-card": "#1E293B",
+          "on-background": "#dae2fd",
+          "on-error-container": "#ffdad6",
+          "primary-fixed-dim": "#adc6ff",
+          "outline-variant": "#424754",
+          "secondary-fixed": "#c4e7ff",
+          "on-secondary-container": "#00374d",
+          "text-primary": "#F8FAFC",
+          "primary-container": "#4d8eff",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#283044",
+          "on-tertiary-fixed": "#002109",
+          "inverse-surface": "#dae2fd",
+          "primary-hover": "#2563EB",
+          "tertiary-fixed": "#6bff8f",
+          "surface-container-low": "#131b2e",
+          "surface-container-highest": "#2d3449",
+          "on-surface": "#dae2fd",
+          "tertiary": "#4ae176",
+          "on-tertiary": "#003915"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xl": "2rem",
+          "gutter": "1rem",
+          "margin": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "label-sm": [
+            "Inter"
+          ],
+          "title-md": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "mono-sm": [
+            "JetBrains Mono"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "body-md": [
+            "Inter"
+          ],
+          "mono-md": [
+            "JetBrains Mono"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "title-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "mono-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "mono-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "30px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #424754;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background-color: #8c909f;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-30 docked full-width h-16 bg-surface-container-low border-b border-outline-variant">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 focus:outline-none" href="#">
+<span class="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-on-primary-container">
+<span class="material-symbols-outlined text-[20px]">subtitles</span>
+</span>
+<span class="text-headline-sm font-headline-sm text-text-primary tracking-tight font-bold">SubBatch</span>
+</a>
+<!-- Step Indicator (Center) -->
+<nav aria-label="Workflow steps" class="hidden md:flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md px-2.5 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>1. Upload</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="inline-flex items-center gap-1.5 text-on-surface-variant font-label-md text-label-md px-2.5 py-1 rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>2. Review &amp; Rename</span>
+</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span aria-current="step" class="inline-flex items-center gap-1.5 text-primary font-label-lg text-label-lg bg-primary-container/20 px-3 py-1 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>3. Done</span>
+</span>
+</nav>
+<!-- Trailing Primary Action: Language Toggle -->
+<div class="flex items-center">
+<div aria-label="Language selection" class="inline-flex items-center rounded-lg border border-outline-variant bg-surface-container p-0.5" role="group">
+<button class="px-2.5 py-1 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150" id="lang-bm" type="button">BM</button>
+<span class="text-outline-variant text-label-sm px-0.5 select-none">|</span>
+<button class="px-2.5 py-1 rounded-md font-label-md text-label-md bg-surface-container-high text-text-primary shadow-sm transition-all duration-150" id="lang-en" type="button">EN</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-10 flex items-center justify-center">
+<section aria-labelledby="success-heading" class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-xl shadow-lg p-8">
+<!-- Success Header -->
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-tertiary/15 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-[36px] text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary mb-2" id="success-heading">
+          Done! 15 .VTT files ready to download
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mb-7">
+          All filenames have been standardized and 3 strange symbols were cleaned automatically.
+        </p>
+<!-- Action Buttons Side by Side -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-8">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg shadow-sm active:scale-95 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-surface-container" id="btn-download-all" type="button">
+<span class="material-symbols-outlined text-[20px]">folder_zip</span>
+<span>Download All (.ZIP)</span>
+</button>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-surface-container-high border border-outline-variant hover:bg-surface-container-highest text-text-primary font-label-lg text-label-lg active:scale-95 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2 focus:ring-offset-surface-container" id="btn-new-batch" type="button">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">restart_alt</span>
+<span>Convert New Batch</span>
+</button>
+</div>
+</div>
+<!-- Divider & File List Header -->
+<div class="border-t border-outline-variant pt-5">
+<div class="flex items-center justify-between mb-3 px-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Converted Files (15)</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-tertiary/15 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Valid .VTT Format</span>
+</span>
+</div>
+<!-- Scrollable List of Converted Files -->
+<div class="border border-outline-variant rounded-lg bg-surface-container-low max-h-64 overflow-y-auto custom-scrollbar divide-y divide-outline-variant">
+<!-- Row 1 -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">description</span>
+<span class="font-mono-md text-mono-md text-on-surface truncate">CintaDiSebalikAwan_EP01.vtt <span class="text-text-muted">(42 KB)</span></span>
+</div>
+<button aria-label="Download CintaDiSebalikAwan_EP01.vtt" class="download-single-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary-container/20 active:scale-95 transition-all duration-150" data-filename="CintaDiSebalikAwan_EP01.vtt" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">description</span>
+<span class="font-mono-md text-mono-md text-on-surface truncate">CintaDiSebalikAwan_EP02.vtt <span class="text-text-muted">(38 KB)</span></span>
+</div>
+<button aria-label="Download CintaDiSebalikAwan_EP02.vtt" class="download-single-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary-container/20 active:scale-95 transition-all duration-150" data-filename="CintaDiSebalikAwan_EP02.vtt" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">description</span>
+<span class="font-mono-md text-mono-md text-on-surface truncate">CintaDiSebalikAwan_EP03.vtt <span class="text-text-muted">(45 KB)</span></span>
+</div>
+<button aria-label="Download CintaDiSebalikAwan_EP03.vtt" class="download-single-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary-container/20 active:scale-95 transition-all duration-150" data-filename="CintaDiSebalikAwan_EP03.vtt" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">description</span>
+<span class="font-mono-md text-mono-md text-on-surface truncate">CintaDiSebalikAwan_EP04.vtt <span class="text-text-muted">(41 KB)</span></span>
+</div>
+<button aria-label="Download CintaDiSebalikAwan_EP04.vtt" class="download-single-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary-container/20 active:scale-95 transition-all duration-150" data-filename="CintaDiSebalikAwan_EP04.vtt" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<!-- Row 5 -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">description</span>
+<span class="font-mono-md text-mono-md text-on-surface truncate">CintaDiSebalikAwan_EP05.vtt <span class="text-text-muted">(39 KB)</span></span>
+</div>
+<button aria-label="Download CintaDiSebalikAwan_EP05.vtt" class="download-single-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary-container/20 active:scale-95 transition-all duration-150" data-filename="CintaDiSebalikAwan_EP05.vtt" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<!-- Row 6 -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0">description</span>
+<span class="font-mono-md text-mono-md text-on-surface truncate">CintaDiSebalikAwan_EP06.vtt <span class="text-text-muted">(44 KB)</span></span>
+</div>
+<button aria-label="Download CintaDiSebalikAwan_EP06.vtt" class="download-single-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary-container/20 active:scale-95 transition-all duration-150" data-filename="CintaDiSebalikAwan_EP06.vtt" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Subtle Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-surface-container-highest text-text-primary border border-outline-variant shadow-lg font-body-sm text-body-sm transition-all duration-200" id="toast">
+<span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="toast-message">Downloading file...</span>
+</div>
+<script>
+    (function () {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      let toastTimer;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      document.getElementById('btn-download-all').addEventListener('click', () => {
+        showToast('Downloading CintaDiSebalikAwan_VTT_15Files.zip...');
+      });
+
+      document.getElementById('btn-new-batch').addEventListener('click', () => {
+        showToast('Preparing upload space for a new batch...');
+      });
+
+      document.querySelectorAll('.download-single-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filename = btn.getAttribute('data-filename');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          icon.textContent = 'check';
+          btn.classList.add('text-tertiary');
+          showToast('Downloading ' + filename);
+          setTimeout(() => {
+            icon.textContent = 'download';
+            btn.classList.remove('text-tertiary');
+          }, 1500);
+        });
+      });
+
+      const langBm = document.getElementById('lang-bm');
+      const langEn = document.getElementById('lang-en');
+
+      langBm.addEventListener('click', () => {
+        langBm.className = 'px-2.5 py-1 rounded-md font-label-md text-label-md bg-surface-container-high text-text-primary shadow-sm transition-all duration-150';
+        langEn.className = 'px-2.5 py-1 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150';
+      });
+
+      langEn.addEventListener('click', () => {
+        langEn.className = 'px-2.5 py-1 rounded-md font-label-md text-label-md bg-surface-container-high text-text-primary shadow-sm transition-all duration-150';
+        langBm.className = 'px-2.5 py-1 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150';
+      });
+    })();
+  </script>
+</body></html>

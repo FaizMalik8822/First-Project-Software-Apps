@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SubBatch — Quick Error Editor</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "text-muted": "#94A3B8",
+          "on-primary-fixed-variant": "#004395",
+          "on-primary": "#002e6a",
+          "on-tertiary-container": "#003111",
+          "tertiary-container": "#00a74b",
+          "secondary": "#7bd0ff",
+          "surface-dim": "#0b1326",
+          "surface-container-high": "#222a3d",
+          "border-subtle": "#334155",
+          "on-error": "#690005",
+          "surface-container": "#171f33",
+          "surface": "#0b1326",
+          "on-secondary-fixed": "#001e2c",
+          "secondary-fixed-dim": "#7bd0ff",
+          "primary-fixed": "#d8e2ff",
+          "primary": "#adc6ff",
+          "on-secondary": "#00354a",
+          "inverse-primary": "#005ac2",
+          "surface-tint": "#adc6ff",
+          "secondary-container": "#00a6e0",
+          "on-tertiary-fixed-variant": "#005321",
+          "tertiary-fixed-dim": "#4ae176",
+          "on-surface-variant": "#c2c6d6",
+          "outline": "#8c909f",
+          "surface-bright": "#31394d",
+          "background": "#0b1326",
+          "surface-container-lowest": "#060e20",
+          "surface-variant": "#2d3449",
+          "on-primary-container": "#00285d",
+          "status-error": "#EF4444",
+          "on-secondary-fixed-variant": "#004c69",
+          "on-primary-fixed": "#001a42",
+          "error": "#ffb4ab",
+          "surface-card": "#1E293B",
+          "on-background": "#dae2fd",
+          "on-error-container": "#ffdad6",
+          "primary-fixed-dim": "#adc6ff",
+          "outline-variant": "#424754",
+          "secondary-fixed": "#c4e7ff",
+          "on-secondary-container": "#00374d",
+          "text-primary": "#F8FAFC",
+          "primary-container": "#4d8eff",
+          "error-container": "#93000a",
+          "inverse-on-surface": "#283044",
+          "on-tertiary-fixed": "#002109",
+          "inverse-surface": "#dae2fd",
+          "primary-hover": "#2563EB",
+          "tertiary-fixed": "#6bff8f",
+          "surface-container-low": "#131b2e",
+          "surface-container-highest": "#2d3449",
+          "on-surface": "#dae2fd",
+          "tertiary": "#4ae176",
+          "on-tertiary": "#003915"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xl": "2rem",
+          "gutter": "1rem",
+          "margin": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "label-sm": ["Inter"],
+          "title-md": ["Inter"],
+          "label-md": ["Inter"],
+          "mono-sm": ["JetBrains Mono"],
+          "body-lg": ["Inter"],
+          "body-sm": ["Inter"],
+          "body-md": ["Inter"],
+          "mono-md": ["JetBrains Mono"],
+          "label-lg": ["Inter"],
+          "headline-lg": ["Inter"],
+          "headline-sm": ["Inter"],
+          "headline-md": ["Inter"]
+        },
+        "fontSize": {
+          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+          "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+          "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+          "mono-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }],
+          "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+          "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+          "mono-md": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+          "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+          "headline-md": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen relative overflow-hidden">
+<!-- Background: Screen 2 (Review & Bulk Rename List) -->
+<div aria-hidden="true" class="min-h-screen flex flex-col select-none pointer-events-none">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest border-b border-outline-variant docked full-width top-0 h-16 z-10">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary">subtitles</span>
+<span class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">SubBatch</span>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant font-label-md text-label-md flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg" href="#">
+<span class="material-symbols-outlined text-tertiary text-[18px]">check_circle</span>
+<span>1. Upload</span>
+</a>
+<span class="text-outline-variant">/</span>
+<a class="text-primary font-label-lg text-label-lg flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-high" href="#">
+<span>2. Review &amp; Rename</span>
+</a>
+<span class="text-outline-variant">/</span>
+<a class="text-on-surface-variant font-label-md text-label-md px-2.5 py-1.5 rounded-lg" href="#">
+<span>3. Done</span>
+</a>
+</nav>
+<div class="flex items-center">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 font-label-md text-label-md text-on-surface">
+            BM | EN
+          </div>
+</div>
+</div>
+</header>
+<!-- Main Content of Screen 2 -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 grid grid-cols-12 gap-6">
+<div class="col-span-12 flex items-center justify-between">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Review &amp; Bulk Rename List</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">4 .SRT files uploaded · 1 file requires timing review</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg px-4 py-2 rounded-lg">Add Files</button>
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg px-4 py-2 rounded-lg">Convert All to .VTT</button>
+</div>
+</div>
+<!-- Left: Batch File Queue -->
+<section class="col-span-12 lg:col-span-7 bg-surface-container border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="px-5 py-3.5 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">File Queue (4)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Output Format: .VTT</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="px-5 py-4 flex items-center justify-between">
+<div>
+<p class="font-mono-md text-mono-md text-on-surface">ep1_final.srt <span class="text-on-surface-variant">→</span> ep1_final.vtt</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">312 lines · 24.5 KB</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-tertiary-container/25 text-tertiary font-label-sm text-label-sm">Clean</span>
+</div>
+<div class="px-5 py-4 flex items-center justify-between">
+<div>
+<p class="font-mono-md text-mono-md text-on-surface">ep2_final.srt <span class="text-on-surface-variant">→</span> ep2_final.vtt</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">298 lines · 22.1 KB</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-secondary-container/25 text-secondary font-label-sm text-label-sm">Auto-Cleaned</span>
+</div>
+<div class="px-5 py-4 flex items-center justify-between bg-error-container/20">
+<div>
+<p class="font-mono-md text-mono-md text-on-surface font-medium">ep3_final.srt <span class="text-on-surface-variant">→</span> ep3_final.vtt</p>
+<p class="font-body-sm text-body-sm text-error mt-0.5">1 overlapping issue detected on line 43</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-error-container/60 text-error font-label-sm text-label-sm">1 Error</span>
+</div>
+<div class="px-5 py-4 flex items-center justify-between">
+<div>
+<p class="font-mono-md text-mono-md text-on-surface">ep4_final.srt <span class="text-on-surface-variant">→</span> ep4_final.vtt</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">340 lines · 26.8 KB</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-tertiary-container/25 text-tertiary font-label-sm text-label-sm">Clean</span>
+</div>
+</div>
+</section>
+<!-- Right: Naming Rule Preview -->
+<section class="col-span-12 lg:col-span-5 bg-surface-container border border-outline-variant rounded-xl shadow-sm p-5 space-y-4">
+<h2 class="font-title-md text-title-md text-on-surface">Rename Settings</h2>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">File Prefix</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 font-mono-md text-mono-md text-on-surface" readonly="" type="text" value="DRAMA_S01_"/>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Output Preview</p>
+<p class="font-mono-md text-mono-md text-on-surface mt-1">DRAMA_S01_ep3_final.vtt</p>
+</div>
+</section>
+</main>
+</div>
+<!-- Dark Translucent Backdrop Overlay -->
+<div class="fixed inset-0 z-40 bg-black/70 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6" id="modal-backdrop">
+<!-- Centered Modal Window: Screen 3 — Quick Error Editor -->
+<div aria-labelledby="modal-title" aria-modal="true" class="w-full max-w-2xl bg-surface-container border border-outline-variant rounded-xl shadow-2xl overflow-hidden transition-all" role="dialog">
+<!-- Modal Header -->
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between bg-surface-container">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-error text-[22px]">error</span>
+<h2 class="font-headline-sm text-headline-sm text-text-primary" id="modal-title">
+            Fix Error — <span class="font-mono-md text-mono-md font-semibold">ep3_final.srt</span> (1 issue found)
+          </h2>
+</div>
+<button aria-label="Close modal" class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-text-primary transition-colors active:scale-95" id="btn-close" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body: Subtitle Lines -->
+<div class="p-6 space-y-4 bg-surface-container">
+<!-- Line 42 (Normal Context) -->
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant/80">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Line 42</span>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">00:05:12,400 --&gt; 00:05:15,200</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface">
+            "You shouldn't have come here tonight."
+          </p>
+</div>
+<!-- Line 43 (Highlighted with Dark Red Tint & Editable Timecode Inputs) -->
+<div class="p-4 rounded-lg bg-error-container/25 border border-error/40 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wider">Line 43</span>
+<span class="px-2 py-0.5 rounded bg-error-container/70 text-on-error-container font-label-sm text-label-sm">Overlapping</span>
+</div>
+<!-- Editable Timecode Input Fields -->
+<div class="flex items-center gap-2">
+<input aria-label="Line 43 start time" class="w-32 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-error/50 font-mono-md text-mono-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="start-timecode" type="text" value="00:05:14,800"/>
+<span class="font-mono-sm text-mono-sm text-on-surface-variant">--&gt;</span>
+<input aria-label="Line 43 end time" class="w-32 px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant font-mono-md text-mono-md text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="end-timecode" type="text" value="00:05:17,000"/>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-text-primary">
+            "I just want to explain the truth."
+          </p>
+</div>
+<!-- Concise Guidance Note in Soft Red -->
+<div class="flex items-center justify-between gap-3 px-1" id="guidance-note">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[18px]">info</span>
+<p class="font-body-sm text-body-sm font-medium">
+              Start time overlaps with line 42. Suggestion: <span class="font-mono-sm text-mono-sm font-semibold">00:05:15,250</span>
+</p>
+</div>
+<button class="font-label-md text-label-md text-primary hover:underline shrink-0" id="btn-apply-suggestion" type="button">
+            Use Suggestion
+          </button>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-6 py-4 border-t border-outline-variant bg-surface-container-low/60 flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant text-text-primary font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors active:scale-95" id="btn-cancel" type="button">
+          Cancel
+        </button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg hover:bg-primary transition-colors active:scale-95 shadow-sm" id="btn-save" type="button">
+          Save &amp; Verify
+        </button>
+</div>
+</div>
+</div>
+<script>
+    const startInput = document.getElementById('start-timecode');
+    const applyBtn = document.getElementById('btn-apply-suggestion');
+    const guidanceNote = document.getElementById('guidance-note');
+
+    applyBtn.addEventListener('click', () => {
+      startInput.value = '00:05:15,250';
+      startInput.classList.remove('border-error/50');
+      startInput.classList.add('border-tertiary');
+      guidanceNote.innerHTML = `
+        <div class="flex items-center gap-2 text-tertiary">
+          <span class="material-symbols-outlined text-[18px]">check_circle</span>
+          <p class="font-body-sm text-body-sm font-medium">Start time updated to <span class="font-mono-sm text-mono-sm font-semibold">00:05:15,250</span>. No overlap.</p>
+        </div>
+      `;
+    });
+  </script>
+</body></html>

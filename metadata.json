@@ -1,0 +1,6 @@
+{
+  "name": "SubBatch — .SRT to .VTT Batch Converter",
+  "description": "Batch convert, auto-clean, bulk rename, and fix timecodes across up to 50 .SRT subtitle files into standard .VTT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
